@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕷️ Tia's Spider-Man Learning Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --spider-red: #dc2626;
+            --spider-blue: #1e40af;
+            --spider-dark: #0f172a;
+            --spider-light: #f8fafc;
+            --web-gold: #fbbf24;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 10px 25px rgba(220, 38, 38, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--spider-red) 0%, var(--spider-blue) 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "🕷️";
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            top: -30px;
+            right: -30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin: 2rem 0 1rem;
+            flex-wrap: wrap;
+            border-bottom: 3px solid var(--spider-red);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .tab-button:hover {
+            background: rgba(220, 38, 38, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .tab-button.active {
+            background: var(--spider-red);
+            border-color: var(--web-gold);
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                max-height: 2000px;
+                transform: translateY(0);
+            }
+        }
+
+        .collapsible-section {
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border-left: 6px solid var(--spider-red);
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible-section:hover {
+            transform: translateX(5px);
+        }
+
+        .collapsible-header {
+            background: linear-gradient(135deg, var(--spider-red) 0%, var(--spider-blue) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .collapsible-header:hover {
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .collapsible-header h3 {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .collapsible-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0;
+        }
+
+        .collapsible-content.open {
+            max-height: 2000px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .content-wrapper {
+            padding: 2rem;
+        }
+
+        .quick-ref-dashboard {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(30, 64, 175, 0.1) 100%);
+            border: 3px solid var(--spider-red);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+        }
+
+        .quick-ref-dashboard h2 {
+            color: var(--spider-red);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .ref-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--spider-red);
+        }
+
+        .ref-card h3 {
+            color: var(--spider-red);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ref-item {
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .ref-item code {
+            background: #f1f5f9;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--spider-red);
+        }
+
+        .section-heading {
+            color: var(--spider-red);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--web-gold);
+            padding-bottom: 0.5rem;
+        }
+
+        .notes {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--spider-blue);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .notes strong {
+            color: var(--spider-red);
+        }
+
+        .notes ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .notes li {
+            margin-bottom: 0.5rem;
+        }
+
+        .example {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid var(--web-gold);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-family: 'Monaco', 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .example-label {
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .explanation {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-left: 4px solid var(--spider-blue);
+            padding: 1.5rem;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        .explanation strong {
+            color: var(--spider-blue);
+        }
+
+        .step {
+            margin-bottom: 1rem;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--spider-red) 0%, var(--spider-blue) 100%);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            border: 2px solid var(--spider-red);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .formula-box strong {
+            display: block;
+            color: var(--spider-red);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .formula-box code {
+            background: white;
+            padding: 0.75rem;
+            border-radius: 4px;
+            display: block;
+            font-family: 'Monaco', 'Courier New', monospace;
+            color: #1f2937;
+            font-size: 0.9rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--spider-red) 0%, var(--spider-blue) 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.05) 0%, rgba(30, 64, 175, 0.05) 100%);
+            border: 3px solid var(--spider-red);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+        }
+
+        .summary-box h4 {
+            color: var(--spider-red);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .summary-box p {
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        .link-section {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+            border: 2px solid #10b981;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .link-section h4 {
+            color: #10b981;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .link-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .link-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #10b981;
+            text-align: center;
+        }
+
+        .link-item a {
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .link-item a:hover {
+            color: var(--spider-red);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 1024px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .tabs {
+                gap: 0.3rem;
+                padding: 0.8rem;
+            }
+
+            .tab-button {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .content-wrapper {
+                padding: 1.5rem;
+            }
+
+            .collapsible-header {
+                padding: 1.2rem 1.5rem;
+            }
+
+            .collapsible-header h3 {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1.5rem 0.75rem;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header p {
+                font-size: 0.95rem;
+            }
+
+            .tabs {
+                gap: 0.3rem;
+                padding: 0.6rem;
+                margin: 1.5rem 0 0.8rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .quick-ref-dashboard {
+                padding: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .ref-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .content-wrapper {
+                padding: 1.25rem;
+            }
+
+            .collapsible-section {
+                margin-bottom: 1rem;
+            }
+
+            .collapsible-header {
+                padding: 1rem 1.25rem;
+            }
+
+            .collapsible-header h3 {
+                font-size: 1rem;
+            }
+
+            .formula-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+
+            .section-heading {
+                font-size: 1rem;
+            }
+
+            .summary-box {
+                padding: 1.5rem;
+            }
+
+            .summary-box p {
+                font-size: 0.92rem;
+            }
+
+            .link-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 1rem 0.5rem;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .header p {
+                font-size: 0.85rem;
+            }
+
+            .header::before {
+                font-size: 60px;
+            }
+
+            .tabs {
+                flex-direction: column;
+                gap: 0.3rem;
+                padding: 0.5rem;
+                margin: 1rem 0 0.5rem;
+            }
+
+            .tab-button {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+                width: 100%;
+            }
+
+            .container {
+                padding: 0 0.75rem;
+            }
+
+            .quick-ref-dashboard {
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .ref-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+
+            .ref-card {
+                padding: 1rem;
+            }
+
+            .content-wrapper {
+                padding: 1rem;
+            }
+
+            .collapsible-header {
+                padding: 0.9rem 1rem;
+            }
+
+            .collapsible-header h3 {
+                font-size: 0.95rem;
+            }
+
+            .collapsible-toggle {
+                font-size: 1.3rem;
+            }
+
+            .section-heading {
+                font-size: 0.95rem;
+            }
+
+            .summary-box {
+                padding: 1rem;
+            }
+
+            .summary-box p {
+                font-size: 0.88rem;
+                line-height: 1.6;
+            }
+
+            .notes {
+                padding: 1rem;
+                font-size: 0.92rem;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--spider-red) 0%, var(--spider-blue) 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--spider-red) 0%, var(--spider-blue) 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .spider-icon {
+            display: inline-block;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .easy-read-note {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid var(--web-gold);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🕷️ Tia's Spider-Man Learning Academy 🕷️</h1>
+        <p>Master the Power of Learning - With Great Knowledge Comes Great Responsibility!</p>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('math')">📐 Math Power</button>
+            <button class="tab-button" onclick="switchTab('science')">🔬 Science Web</button>
+            <button class="tab-button" onclick="switchTab('social')">🌍 World Stories</button>
+        </div>
+
+        <!-- ==================== MATHEMATICS SECTION ==================== -->
+        <div id="math" class="tab-content active">
+            <a href="#top" class="back-to-top">↑ Back to Top</a>
+
+            <div class="quick-ref-dashboard">
+                <h2>⚡ Quick-Reference Formula & Conversion Dashboard</h2>
+                <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-light);">Click on any topic below to expand and explore detailed notes with examples.</p>
+
+                <div class="ref-grid">
+                    <div class="ref-card">
+                        <h3>📏 Distance/Length (Metric)</h3>
+                        <div class="ref-item"><code>1 km = 1,000 m</code></div>
+                        <div class="ref-item"><code>1 m = 100 cm</code></div>
+                        <div class="ref-item"><code>1 m = 1,000 mm</code></div>
+                        <div class="ref-item"><code>1 cm = 10 mm</code></div>
+                    </div>
+
+                    <div class="ref-card">
+                        <h3>📏 Distance/Length (Imperial)</h3>
+                        <div class="ref-item"><code>1 ft = 12 in</code></div>
+                        <div class="ref-item"><code>1 yd = 3 ft</code></div>
+                        <div class="ref-item"><code>1 mi = 5,280 ft</code></div>
+                    </div>
+
+                    <div class="ref-card">
+                        <h3>⚖️ Mass & Weight</h3>
+                        <div class="ref-item"><code>1 kg = 1,000 g</code></div>
+                        <div class="ref-item"><code>1 lb = 16 oz</code></div>
+                    </div>
+
+                    <div class="ref-card">
+                        <h3>🧪 Volume Conversions</h3>
+                        <div class="ref-item"><code>1 L = 1,000 mL</code></div>
+                        <div class="ref-item"><code>1 gal = 4 qt</code></div>
+                    </div>
+
+                    <div class="ref-card">
+                        <h3>📐 Area Formulas</h3>
+                        <div class="ref-item"><code>Square: A = s²</code></div>
+                        <div class="ref-item"><code>Rectangle: A = l × w</code></div>
+                        <div class="ref-item"><code>Triangle: A = ½bh</code></div>
+                        <div class="ref-item"><code>Circle: A = πr²</code></div>
+                        <div class="ref-item"><code>Parallelogram: A = bh</code></div>
+                    </div>
+
+                    <div class="ref-card">
+                        <h3>🔵 Circumference</h3>
+                        <div class="ref-item"><code>C = 2πr</code></div>
+                        <div class="ref-item"><code>C = πd</code></div>
+                    </div>
+
+                    <div class="ref-card">
+                        <h3>🎲 Volume Formulas</h3>
+                        <div class="ref-item"><code>Cube: V = s³</code></div>
+                        <div class="ref-item"><code>Rect. Prism: V = l×w×h</code></div>
+                        <div class="ref-item"><code>Tri. Prism: V = ½bh×H</code></div>
+                    </div>
+
+                    <div class="ref-card">
+                        <h3>📦 Surface Area Formulas</h3>
+                        <div class="ref-item"><code>Cube: SA = 6s²</code></div>
+                        <div class="ref-item"><code>Rect. Prism: SA = 2(lw+lh+wh)</code></div>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- ========== UNIT 1 ========== -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>Unit 1: Proportional Relationships & Rational Numbers</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="section-heading">📖 Detailed Notes</div>
+                        <div class="notes">
+                            <p><strong>What are Proportional Relationships?</strong> A proportional relationship exists between two quantities when they always have the same ratio. As one quantity increases, the other increases at a constant rate.</p>
+                            <ul>
+                                <li><strong>Constant of Proportionality (k):</strong> The ratio y/x. If y = kx, then k is the constant.</li>
+                                <li><strong>Direct Proportion:</strong> y = kx (passes through the origin)</li>
+                                <li><strong>Graphing:</strong> Proportional relationships form straight lines through the origin (0, 0).</li>
+                                <li><strong>Finding k:</strong> Divide y by x for any point on the line.</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>Rational Numbers:</strong> Any number expressed as a fraction a/b where b ≠ 0. Includes fractions, decimals, and integers.</p>
+                            <ul>
+                                <li><strong>Equivalent Fractions:</strong> Different fractions representing the same value (1/2 = 2/4 = 3/6)</li>
+                                <li><strong>Comparing Fractions:</strong> Convert to same denominator or decimals</li>
+                                <li><strong>Decimal Form:</strong> Terminating (0.5) or Repeating (0.333...)</li>
+                            </ul>
+                        </div>
+
+                        <div class="section-heading">✏️ Example Problem</div>
+                        <div class="example">
+                            <div class="example-label">Problem:</div>
+                            A recipe requires 2 cups of flour for every 3 eggs. Write an equation for the relationship between flour (f) and eggs (e). If you need 12 eggs, how much flour do you need?
+                        </div>
+
+                        <div class="section-heading">💡 Step-by-Step Solution</div>
+                        <div class="explanation">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <strong>Identify the ratio:</strong> 2 cups flour : 3 eggs, so k = 2/3
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <strong>Write the equation:</strong> f = (2/3)e
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <strong>Substitute e = 12:</strong> f = (2/3) × 12
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <strong>Calculate:</strong> f = 24/3 = 8 cups of flour
+                            </div>
+                        </div>
+
+                        <div class="link-section">
+                            <h4>📚 Further Learning Resources</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Khan Academy</strong>
+                                    <a href="https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-ratios-proportional-relationships" target="_blank">Ratios & Proportions</a>
+                                </div>
+                                <div class="link-item">
+                                    <strong>IXL Math</strong>
+                                    <a href="https://www.ixl.com/math/grade-7" target="_blank">7th Grade Practice</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== UNIT 2 ========== -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>Unit 2: Rates, Percentages & Real-World Applications</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="section-heading">📖 Detailed Notes</div>
+                        <div class="notes">
+                            <p><strong>Rates:</strong> Comparisons of two quantities with different units (miles per hour, cost per pound).</p>
+                            <p style="margin-top: 1rem;"><strong>Percentages:</strong> A part out of 100, representing a ratio. Written as %.</p>
+                            <p style="margin-top: 1rem;"><strong>Key Formulas:</strong></p>
+                            <ul>
+                                <li><strong>Percentage:</strong> Part = Percent × Whole</li>
+                                <li><strong>Tax:</strong> Total = Original + (Original × Tax Rate)</li>
+                                <li><strong>Tip:</strong> Tip = Total Bill × Tip Percentage</li>
+                                <li><strong>Discount:</strong> Sale Price = Original Price - (Original Price × Discount %)</li>
+                                <li><strong>Markup:</strong> New Price = Original Price + (Original Price × Markup %)</li>
+                                <li><strong>Simple Interest:</strong> I = P × r × t (where P=principal, r=rate, t=time in years)</li>
+                            </ul>
+                        </div>
+
+                        <div class="section-heading">📊 Real-World Applications Table</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Application</th>
+                                        <th>Formula</th>
+                                        <th>Real Example</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Sales Tax</strong></td>
+                                        <td>Tax = Price × Tax Rate</td>
+                                        <td>$50 item at 6% tax = $50 × 0.06 = $3</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Restaurant Tip</strong></td>
+                                        <td>Tip = Bill × Tip %</td>
+                                        <td>$30 bill with 20% tip = $30 × 0.20 = $6</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Store Discount</strong></td>
+                                        <td>Final = Original - (Original × %)</td>
+                                        <td>$80 shirt 25% off = $80 - $20 = $60</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Markup on Item</strong></td>
+                                        <td>Retail = Cost + (Cost × %)</td>
+                                        <td>$10 cost, 50% markup = $10 + $5 = $15</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Interest Earned</strong></td>
+                                        <td>Interest = Principal × Rate × Time</td>
+                                        <td>$1000 at 5% for 2 years = $100</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-heading">✏️ Example Problem</div>
+                        <div class="example">
+                            <div class="example-label">Problem:</div>
+                            A shirt originally costs $40. It's on sale for 25% off. You live in a state with 6% sales tax. What's your final cost?
+                        </div>
+
+                        <div class="section-heading">💡 Step-by-Step Solution</div>
+                        <div class="explanation">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <strong>Calculate discount:</strong> Discount = $40 × 0.25 = $10
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <strong>Find sale price:</strong> Sale Price = $40 - $10 = $30
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <strong>Calculate sales tax:</strong> Tax = $30 × 0.06 = $1.80
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <strong>Final cost:</strong> $30 + $1.80 = $31.80
+                            </div>
+                        </div>
+
+                        <div class="link-section">
+                            <h4>📚 Further Learning Resources</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Khan Academy</strong>
+                                    <a href="https://www.khanacademy.org/math/cc-seventh-grade-math" target="_blank">7th Grade Math</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== UNIT 3 ========== -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>Unit 3: Integers - Addition, Subtraction & Operations</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="section-heading">📖 Detailed Notes</div>
+                        <div class="notes">
+                            <p><strong>Integers:</strong> Whole numbers including negative numbers, zero, and positive numbers (...-3, -2, -1, 0, 1, 2, 3...).</p>
+                            <p style="margin-top: 1rem;"><strong>Addition & Subtraction Rules:</strong></p>
+                            <ul>
+                                <li><strong>Same Signs:</strong> Add absolute values, keep the sign. (-5) + (-3) = -8</li>
+                                <li><strong>Different Signs:</strong> Subtract absolute values, use sign of larger number. (-5) + 8 = 3</li>
+                                <li><strong>Subtraction Rule:</strong> Subtracting is adding the opposite. 5 - 8 = 5 + (-8) = -3</li>
+                                <li><strong>Number Line:</strong> Right = adding (positive), Left = subtracting (negative)</li>
+                            </ul>
+                        </div>
+
+                        <div class="section-heading">📊 Integer Operations Reference</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Operation</th>
+                                        <th>Rule</th>
+                                        <th>Example</th>
+                                        <th>Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>+ and +</strong></td>
+                                        <td>Add, keep positive</td>
+                                        <td>5 + 3</td>
+                                        <td>8</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>- and -</strong></td>
+                                        <td>Add, keep negative</td>
+                                        <td>-5 + (-3)</td>
+                                        <td>-8</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>+ and - (larger positive)</strong></td>
+                                        <td>Subtract, keep positive</td>
+                                        <td>8 + (-3)</td>
+                                        <td>5</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>+ and - (larger negative)</strong></td>
+                                        <td>Subtract, keep negative</td>
+                                        <td>3 + (-8)</td>
+                                        <td>-5</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Subtraction</strong></td>
+                                        <td>Add the opposite</td>
+                                        <td>5 - (-3)</td>
+                                        <td>8</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-heading">✏️ Example Problem</div>
+                        <div class="example">
+                            <div class="example-label">Problem:</div>
+                            A submarine is 250 feet below sea level. It descends another 150 feet. Then it rises 80 feet. What's its final depth?
+                        </div>
+
+                        <div class="section-heading">💡 Step-by-Step Solution</div>
+                        <div class="explanation">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <strong>Starting position:</strong> -250 ft (below = negative)
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <strong>Descend 150 ft:</strong> -250 + (-150) = -400 ft
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <strong>Rise 80 ft:</strong> -400 + 80 = -320 ft
+                            </div>
+                            <div class="step">
+                                <strong>Answer:</strong> 320 feet below sea level
+                            </div>
+                        </div>
+
+                        <div class="link-section">
+                            <h4>📚 Further Learning Resources</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Math is Fun</strong>
+                                    <a href="https://www.mathsisfun.com/positive-negative-integers.html" target="_blank">Integers Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== UNIT 4 ========== -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>Unit 4: Rational Numbers - Fractions & Decimals</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="section-heading">📖 Detailed Notes</div>
+                        <div class="notes">
+                            <p><strong>Rational Numbers:</strong> Any number as fraction a/b (b ≠ 0). Includes fractions, decimals, and integers.</p>
+                            <p style="margin-top: 1rem;"><strong>Adding/Subtracting Fractions:</strong></p>
+                            <ul>
+                                <li><strong>Same Denominator:</strong> Add/subtract numerators, keep denominator. 3/8 + 2/8 = 5/8</li>
+                                <li><strong>Different Denominators:</strong> Find LCD (Least Common Denominator), convert, add/subtract</li>
+                                <li><strong>Mixed Numbers:</strong> Convert to improper fractions first if needed</li>
+                                <li><strong>Negative Fractions:</strong> Follow same sign rules as integers</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>Adding Decimals:</strong> Line up decimal points and add like regular numbers.</p>
+                        </div>
+
+                        <div class="section-heading">📊 Fraction Operations Summary</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Operation</th>
+                                        <th>Steps</th>
+                                        <th>Example</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Add: Same Denom.</strong></td>
+                                        <td>Add numerators, keep denom.</td>
+                                        <td>2/5 + 1/5 = 3/5</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Add: Diff. Denom.</strong></td>
+                                        <td>Find LCD, convert, add</td>
+                                        <td>1/3 + 1/4 = 4/12 + 3/12 = 7/12</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Multiply Fractions</strong></td>
+                                        <td>Multiply numerators and denominators</td>
+                                        <td>2/3 × 3/4 = 6/12 = 1/2</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Divide Fractions</strong></td>
+                                        <td>Multiply by reciprocal</td>
+                                        <td>2/3 ÷ 1/4 = 2/3 × 4/1 = 8/3</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-heading">✏️ Example Problem</div>
+                        <div class="example">
+                            <div class="example-label">Problem:</div>
+                            Maria uses 2/3 cup of milk and 1/4 cup of cream. How much liquid total?
+                        </div>
+
+                        <div class="section-heading">💡 Step-by-Step Solution</div>
+                        <div class="explanation">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <strong>Identify denominators:</strong> 3 and 4. LCD = 12
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <strong>Convert 2/3:</strong> 2/3 = 8/12 (multiply by 4/4)
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <strong>Convert 1/4:</strong> 1/4 = 3/12 (multiply by 3/3)
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <strong>Add:</strong> 8/12 + 3/12 = 11/12 cup
+                            </div>
+                        </div>
+
+                        <div class="link-section">
+                            <h4>📚 Further Learning Resources</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Fractions Tutorial</strong>
+                                    <a href="https://www.mathsisfun.com/fractions.html" target="_blank">Comprehensive Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== UNIT 5 ========== -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>Unit 5: Multiplication & Division of Negative Numbers</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="section-heading">📖 Detailed Notes</div>
+                        <div class="notes">
+                            <p><strong>Sign Rules for Multiplication & Division (CRITICAL!):</strong></p>
+                            <ul>
+                                <li><strong>Positive × Positive = Positive:</strong> 3 × 4 = 12</li>
+                                <li><strong>Negative × Negative = Positive:</strong> -3 × -4 = 12</li>
+                                <li><strong>Positive × Negative = Negative:</strong> 3 × -4 = -12</li>
+                                <li><strong>Negative × Positive = Negative:</strong> -3 × 4 = -12</li>
+                                <li><strong>Same signs ÷ = Positive:</strong> -12 ÷ -3 = 4</li>
+                                <li><strong>Different signs ÷ = Negative:</strong> -12 ÷ 3 = -4</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>Memory Trick:</strong> "Same signs = positive, Different signs = negative"</p>
+                        </div>
+
+                        <div class="section-heading">📊 Sign Rules Chart</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Operation</th>
+                                        <th>Positive</th>
+                                        <th>Negative</th>
+                                        <th>Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Multiplication</strong></td>
+                                        <td>+ × +</td>
+                                        <td></td>
+                                        <td>+</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Multiplication</strong></td>
+                                        <td>- × -</td>
+                                        <td></td>
+                                        <td>+</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Multiplication</strong></td>
+                                        <td>+ × -</td>
+                                        <td></td>
+                                        <td>-</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Multiplication</strong></td>
+                                        <td>- × +</td>
+                                        <td></td>
+                                        <td>-</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Division</strong></td>
+                                        <td>+ ÷ +</td>
+                                        <td></td>
+                                        <td>+</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Division</strong></td>
+                                        <td>- ÷ -</td>
+                                        <td></td>
+                                        <td>+</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Division</strong></td>
+                                        <td>+ ÷ -</td>
+                                        <td></td>
+                                        <td>-</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Division</strong></td>
+                                        <td>- ÷ +</td>
+                                        <td></td>
+                                        <td>-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-heading">✏️ Example Problem</div>
+                        <div class="example">
+                            <div class="example-label">Problem:</div>
+                            A diver descends 4 ft/sec for 15 seconds, then rises 2 ft/sec for 8 seconds. What's the net depth change?
+                        </div>
+
+                        <div class="section-heading">💡 Step-by-Step Solution</div>
+                        <div class="explanation">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <strong>Calculate descent:</strong> -4 × 15 = -60 feet (negative = going down)
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <strong>Calculate rise:</strong> +2 × 8 = +16 feet (positive = going up)
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <strong>Find net change:</strong> -60 + 16 = -44 feet
+                            </div>
+                            <div class="step">
+                                <strong>Answer:</strong> 44 feet down (or -44 feet)
+                            </div>
+                        </div>
+
+                        <div class="link-section">
+                            <h4>📚 Further Learning Resources</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Math Skills</strong>
+                                    <a href="https://www.khanacademy.org/math/cc-seventh-grade-math" target="_blank">7th Grade Operations</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== UNIT 6 ========== -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>Unit 6: Expressions, Equations, & Inequalities</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="section-heading">📖 Detailed Notes</div>
+                        <div class="notes">
+                            <p><strong>Expressions:</strong> Mathematical phrases with variables and operations (3x + 5).</p>
+                            <p style="margin-top: 1rem;"><strong>Equations:</strong> Two expressions set equal (3x + 5 = 20).</p>
+                            <p style="margin-top: 1rem;"><strong>Solving 2-Step Equations (KEY PROCESS):</strong></p>
+                            <ul>
+                                <li><strong>Goal:</strong> Get the variable alone on one side</li>
+                                <li><strong>Step 1:</strong> Use addition/subtraction to move constants</li>
+                                <li><strong>Step 2:</strong> Use multiplication/division to isolate variable</li>
+                                <li><strong>Inverse Operations:</strong> Addition ↔ Subtraction, Multiplication ↔ Division</li>
+                                <li><strong>Check your answer:</strong> Substitute back into original equation</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>Inequalities:</strong> Use < (less), > (greater), ≤ (less or equal), ≥ (greater or equal).</p>
+                            <p style="margin-top: 0.5rem;"><strong>⚠️ FLIP RULE:</strong> When multiplying or dividing by negative number, flip the inequality sign!</p>
+                        </div>
+
+                        <div class="section-heading">📊 Equation Solving Steps</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Step</th>
+                                        <th>Action</th>
+                                        <th>Example</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>1</strong></td>
+                                        <td>Add/Subtract to isolate term with variable</td>
+                                        <td>2x + 7 = 19 → 2x = 12</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>2</strong></td>
+                                        <td>Multiply/Divide to isolate variable</td>
+                                        <td>2x = 12 → x = 6</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>3</strong></td>
+                                        <td>Check by substituting back</td>
+                                        <td>2(6) + 7 = 12 + 7 = 19 ✓</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-heading">✏️ Example Problem</div>
+                        <div class="example">
+                            <div class="example-label">Problem:</div>
+                            Solve: 2x + 7 = 19
+                        </div>
+
+                        <div class="section-heading">💡 Step-by-Step Solution</div>
+                        <div class="explanation">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <strong>Subtract 7 from both sides:</strong> 2x + 7 - 7 = 19 - 7 → 2x = 12
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <strong>Divide both sides by 2:</strong> 2x ÷ 2 = 12 ÷ 2 → x = 6
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <strong>Check:</strong> 2(6) + 7 = 12 + 7 = 19 ✓
+                            </div>
+                            <div class="step">
+                                <strong>Answer:</strong> x = 6
+                            </div>
+                        </div>
+
+                        <div class="link-section">
+                            <h4>📚 Further Learning Resources</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Equation Solver</strong>
+                                    <a href="https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-variables-and-expressions" target="_blank">Expressions & Equations</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== UNIT 7 ========== -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>Unit 7: Statistics, Data Analysis & Probability</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="section-heading">📖 Detailed Notes</div>
+                        <div class="notes">
+                            <p><strong>Statistics:</strong> Study of data collection, organization, and interpretation.</p>
+                            <p style="margin-top: 1rem;"><strong>Measures of Center:</strong></p>
+                            <ul>
+                                <li><strong>Mean:</strong> Sum ÷ Number of values (the "average")</li>
+                                <li><strong>Median:</strong> The middle value when data is ordered (50th percentile)</li>
+                                <li><strong>Mode:</strong> The value that appears most often</li>
+                                <li><strong>Range:</strong> Highest value - Lowest value</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>MAD (Mean Absolute Deviation):</strong> Average distance of each data point from the mean.</p>
+                            <p style="margin-top: 1rem;"><strong>Probability:</strong> Likelihood that an event occurs.</p>
+                            <ul>
+                                <li><strong>Formula:</strong> P(event) = Favorable Outcomes ÷ Total Possible Outcomes</li>
+                                <li><strong>Range:</strong> 0 to 1 (0 = impossible, 1 = certain)</li>
+                                <li><strong>Sample Space:</strong> All possible outcomes of an experiment</li>
+                            </ul>
+                        </div>
+
+                        <div class="section-heading">📊 Statistics Definitions Table</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Term</th>
+                                        <th>Definition</th>
+                                        <th>Example</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Mean</strong></td>
+                                        <td>Sum of all ÷ number of values</td>
+                                        <td>Scores: 78, 85, 92. Mean = 255÷3 = 85</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Median</strong></td>
+                                        <td>Middle value when ordered</td>
+                                        <td>Scores: 78, 85, 92. Median = 85</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Mode</strong></td>
+                                        <td>Value that appears most</td>
+                                        <td>Scores: 78, 78, 85, 92. Mode = 78</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Range</strong></td>
+                                        <td>Highest - Lowest</td>
+                                        <td>Scores: 78, 85, 92. Range = 92-78 = 14</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Probability</strong></td>
+                                        <td>Favorable ÷ Total outcomes</td>
+                                        <td>Rolling a 3 on die: 1÷6 ≈ 0.167 or 16.7%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-heading">✏️ Example Problem</div>
+                        <div class="example">
+                            <div class="example-label">Problem:</div>
+                            Test scores: 78, 85, 92, 78, 88. Find the mean and median.
+                        </div>
+
+                        <div class="section-heading">💡 Step-by-Step Solution</div>
+                        <div class="explanation">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <strong>Calculate Mean:</strong> (78 + 85 + 92 + 78 + 88) ÷ 5 = 421 ÷ 5 = 84.2
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <strong>Order data:</strong> 78, 78, 85, 88, 92
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <strong>Find middle value:</strong> The 3rd value = 85
+                            </div>
+                            <div class="step">
+                                <strong>Answer:</strong> Mean = 84.2, Median = 85, Mode = 78, Range = 14
+                            </div>
+                        </div>
+
+                        <div class="link-section">
+                            <h4>📚 Further Learning Resources</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Statistics</strong>
+                                    <a href="https://www.khanacademy.org/math/cc-seventh-grade-math" target="_blank">Khan Academy</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== UNIT 8 ========== -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>Unit 8: Geometry - Perimeter, Area & 2D Figures</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="section-heading">📖 Detailed Notes</div>
+                        <div class="notes">
+                            <p><strong>Perimeter:</strong> Distance around the outside of a shape (add all sides).</p>
+                            <p style="margin-top: 1rem;"><strong>Area:</strong> Space inside a shape (measured in square units).</p>
+                            <p style="margin-top: 1rem;"><strong>Area Formulas:</strong></p>
+                            <ul>
+                                <li><strong>Rectangle:</strong> A = length × width</li>
+                                <li><strong>Square:</strong> A = side²</li>
+                                <li><strong>Triangle:</strong> A = ½ × base × height</li>
+                                <li><strong>Parallelogram:</strong> A = base × height</li>
+                                <li><strong>Circle:</strong> A = πr² (where r = radius)</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>Circle Measurements:</strong></p>
+                            <ul>
+                                <li><strong>Radius (r):</strong> Distance from center to edge</li>
+                                <li><strong>Diameter (d):</strong> Distance across through center (d = 2r)</li>
+                                <li><strong>Circumference:</strong> Distance around circle = 2πr or πd</li>
+                            </ul>
+                        </div>
+
+                        <div class="section-heading">📐 Area Formulas Reference</div>
+                        <div class="formula-grid">
+                            <div class="formula-box">
+                                <strong>Rectangle</strong>
+                                <code>A = l × w</code>
+                            </div>
+                            <div class="formula-box">
+                                <strong>Square</strong>
+                                <code>A = s²</code>
+                            </div>
+                            <div class="formula-box">
+                                <strong>Triangle</strong>
+                                <code>A = ½bh</code>
+                            </div>
+                            <div class="formula-box">
+                                <strong>Circle</strong>
+                                <code>A = πr²</code>
+                            </div>
+                            <div class="formula-box">
+                                <strong>Parallelogram</strong>
+                                <code>A = bh</code>
+                            </div>
+                            <div class="formula-box">
+                                <strong>Trapezoid</strong>
+                                <code>A = ½(b₁+b₂)h</code>
+                            </div>
+                        </div>
+
+                        <div class="section-heading">✏️ Example Problem</div>
+                        <div class="example">
+                            <div class="example-label">Problem:</div>
+                            A triangular garden has a base of 8 meters and height of 6 meters. What is its area?
+                        </div>
+
+                        <div class="section-heading">💡 Step-by-Step Solution</div>
+                        <div class="explanation">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <strong>Identify the values:</strong> base = 8 m, height = 6 m
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <strong>Use triangle formula:</strong> A = ½ × base × height
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <strong>Substitute:</strong> A = ½ × 8 × 6
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <strong>Calculate:</strong> A = 4 × 6 = 24 m²
+                            </div>
+                            <div class="step">
+                                <strong>Answer:</strong> Area = 24 square meters
+                            </div>
+                        </div>
+
+                        <div class="link-section">
+                            <h4>📚 Further Learning Resources</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Area & Perimeter</strong>
+                                    <a href="https://www.mathsisfun.com/area.html" target="_blank">Math is Fun</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== UNIT 9 ========== -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>Unit 9: Geometry - 3D Figures, Volume, Surface Area & Angles</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="section-heading">📖 Detailed Notes</div>
+                        <div class="notes">
+                            <p><strong>3D Shapes - Volume & Surface Area:</strong></p>
+                            <ul>
+                                <li><strong>Volume:</strong> Measures space inside (cubic units - units³)</li>
+                                <li><strong>Surface Area:</strong> Total area of all faces (square units - units²)</li>
+                                <li><strong>Rectangular Prism Volume:</strong> V = length × width × height</li>
+                                <li><strong>Rectangular Prism Surface Area:</strong> SA = 2(lw + lh + wh)</li>
+                                <li><strong>Cube Volume:</strong> V = side³</li>
+                                <li><strong>Cube Surface Area:</strong> SA = 6s²</li>
+                                <li><strong>Triangular Prism Volume:</strong> V = (½ × base × height) × length</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>Angles (CRITICAL CONCEPTS):</strong></p>
+                            <ul>
+                                <li><strong>Acute Angle:</strong> Less than 90°</li>
+                                <li><strong>Right Angle:</strong> Exactly 90° (shown with small square)</li>
+                                <li><strong>Obtuse Angle:</strong> Between 90° and 180°</li>
+                                <li><strong>Straight Angle:</strong> Exactly 180°</li>
+                                <li><strong>Complementary Angles:</strong> Two angles that sum to 90°</li>
+                                <li><strong>Supplementary Angles:</strong> Two angles that sum to 180°</li>
+                                <li><strong>Vertical Angles:</strong> Opposite angles formed by intersecting lines (ALWAYS equal)</li>
+                                <li><strong>Adjacent Angles:</strong> Share a side and vertex</li>
+                            </ul>
+                        </div>
+
+                        <div class="section-heading">📊 3D Formulas Reference Table</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Shape</th>
+                                        <th>Volume Formula</th>
+                                        <th>Surface Area Formula</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Rectangular Prism</strong></td>
+                                        <td>V = l × w × h</td>
+                                        <td>SA = 2(lw + lh + wh)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Cube</strong></td>
+                                        <td>V = s³</td>
+                                        <td>SA = 6s²</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Triangular Prism</strong></td>
+                                        <td>V = ½bh × L</td>
+                                        <td>SA = bh + 3(sL)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Cylinder</strong></td>
+                                        <td>V = πr²h</td>
+                                        <td>SA = 2πr² + 2πrh</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-heading">📊 Angle Relationships Chart</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Angle Type</th>
+                                        <th>Definition</th>
+                                        <th>Range / Property</th>
+                                        <th>Example</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Acute</strong></td>
+                                        <td>An angle measure</td>
+                                        <td>0° to 90°</td>
+                                        <td>45°</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Right</strong></td>
+                                        <td>Perfect corner angle</td>
+                                        <td>Exactly 90°</td>
+                                        <td>Corner of a square</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Obtuse</strong></td>
+                                        <td>An angle measure</td>
+                                        <td>90° to 180°</td>
+                                        <td>135°</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Straight</strong></td>
+                                        <td>A line</td>
+                                        <td>Exactly 180°</td>
+                                        <td>A straight line</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Complementary</strong></td>
+                                        <td>Pair of angles</td>
+                                        <td>Sum = 90°</td>
+                                        <td>30° + 60° = 90°</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Supplementary</strong></td>
+                                        <td>Pair of angles</td>
+                                        <td>Sum = 180°</td>
+                                        <td>110° + 70° = 180°</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Vertical Angles</strong></td>
+                                        <td>Opposite angles at intersection</td>
+                                        <td>ALWAYS equal</td>
+                                        <td>Both = 50°</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-heading">✏️ Example Problem</div>
+                        <div class="example">
+                            <div class="example-label">Problem:</div>
+                            A rectangular box has length 8 cm, width 5 cm, and height 3 cm. Find the volume and surface area.
+                        </div>
+
+                        <div class="section-heading">💡 Step-by-Step Solution</div>
+                        <div class="explanation">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <strong>Identify dimensions:</strong> l = 8 cm, w = 5 cm, h = 3 cm
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <strong>Calculate Volume:</strong> V = l × w × h = 8 × 5 × 3 = 120 cm³
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <strong>Calculate Surface Area:</strong> SA = 2(lw + lh + wh)
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <strong>Calculate each face area:</strong> lw = 40, lh = 24, wh = 15
+                            </div>
+                            <div class="step">
+                                <span class="step-number">5</span>
+                                <strong>SA = 2(40 + 24 + 15) = 2(79) = 158 cm²</strong>
+                            </div>
+                            <div class="step">
+                                <strong>Answer:</strong> Volume = 120 cm³, Surface Area = 158 cm²
+                            </div>
+                        </div>
+
+                        <div class="link-section">
+                            <h4>📚 Further Learning Resources</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>3D Geometry</strong>
+                                    <a href="https://www.mathsisfun.com/geometry/volume.html" target="_blank">Volume Guide</a>
+                                </div>
+                                <div class="link-item">
+                                    <strong>Angles</strong>
+                                    <a href="https://www.mathsisfun.com/angles.html" target="_blank">Angle Types</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+                </div>
+
+        <!-- ==================== SCIENCE SECTION ==================== -->
+        <div id="science" class="tab-content">
+            <a href="#top" class="back-to-top">↑ Back to Top</a>
+
+            <!-- Life Sciences -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>🧬 Life Sciences: Cells, Genetics & Biology</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="summary-box">
+                            <h4>🕷️ Easy-to-Understand Summary for Tia</h4>
+                            <p><strong>Think of cells like tiny cities inside your body!</strong> Every living thing—including you, plants, and animals—is made up of cells. Cells are the smallest unit of life, like the "basic building blocks" of everything alive. Inside your cells is the nucleus, which works like the cell's "brain." The nucleus controls everything the cell does and contains your DNA—that's your genetic instruction manual passed down from your parents. DNA is like a recipe book that tells your body how to build itself: your eye color, hair color, even your height!</p>
+
+                            <p><strong>Some cells have a nucleus (like yours), and some don't (like bacteria).</strong> Your cells have tiny power plants called mitochondria that turn food into energy, kind of like how a factory converts raw materials into power. In plants, there are special power plants called chloroplasts that catch sunlight and turn it into food—that's photosynthesis, which is why plants are green!</p>
+
+                            <p><strong>Everything is connected in ecosystems!</strong> An ecosystem is like a web where plants, animals, and the environment are all linked together. Predators eat prey, decomposers break down dead things, and energy flows through everything. When you understand cells and genetics, you're learning how life itself works at the microscopic level. You're discovering why you look like your parents and how all living things are connected!</p>
+                        </div>
+                        <div class="link-section">
+                            <h4>📚 Learn More About Life Sciences</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Khan Academy</strong>
+                                    <a href="https://www.khanacademy.org/science/biology" target="_blank">Cell Biology</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Physical Sciences -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>⚡ Physical Sciences: Forces, Motion & Energy</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="summary-box">
+                            <h4>🕷️ Easy-to-Understand Summary for Tia</h4>
+                            <p><strong>Forces are pushes and pulls that change how things move!</strong> Imagine Spider-Man swinging on a web—that's a force in action! Newton's First Law says: an object at rest stays at rest unless something pushes it. So if Spider-Man is sitting still, he'll stay sitting until a force (like jumping) makes him move. Newton's Second Law says: the harder you push (force) and the lighter the object, the faster it accelerates. A skateboard moves faster than a car when you push them the same way because the skateboard is lighter!</p>
+
+                            <p><strong>Gravity is the force pulling everything toward Earth!</strong> When Spider-Man jumps, gravity pulls him back down. Without gravity, he'd float into space! Gravity accelerates things downward at 9.8 meters per second squared on Earth. Energy is everywhere—it's the ability to do work. When you move, you use kinetic energy. When you're standing still at the top of a slide, you have potential energy waiting to be used. The sun gives us energy as light and heat!</p>
+
+                            <p><strong>Waves carry energy through space!</strong> Sound travels in waves—that's why you hear Spider-Man's web-shooters go "thwip!" Light also travels in waves, which is why you can see colors. Energy can't be created or destroyed; it just changes forms. The energy in your food becomes movement, heat, and thinking power. Understanding forces and energy explains everything from why things fall to why the sun keeps us alive!</p>
+                        </div>
+                        <div class="link-section">
+                            <h4>📚 Learn More About Physics</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Khan Academy</strong>
+                                    <a href="https://www.khanacademy.org/science/physics-archive" target="_blank">Physics Lessons</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Earth Sciences -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>🌍 Earth Sciences: Plate Tectonics, Weather & Climate</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="summary-box">
+                            <h4>🕷️ Easy-to-Understand Summary for Tia</h4>
+                            <p><strong>Earth is like a giant onion with layers!</strong> The outermost layer is the crust—the solid ground you walk on. Under that is the mantle, which is super hot melted rock! Deep inside is the core, which is even hotter than the sun's surface. The Earth's crust isn't one solid piece; it's broken into giant puzzle pieces called tectonic plates that slowly move around.</p>
+
+                            <p><strong>When plates move, amazing things happen!</strong> Where plates collide, mountains form and earthquakes happen—that's why California has earthquakes! Volcanoes erupt where hot melted rock (magma) pushes through cracks between plates. The rock cycle shows how rocks change: igneous rocks form from magma, weather into sediment, compress into sedimentary rocks, and transform into metamorphic rocks under heat and pressure. Weathering is when wind, water, and temperature break down rocks into tiny pieces over millions of years.</p>
+
+                            <p><strong>Water and air work together to create weather and climate!</strong> The water cycle is endless: water evaporates from oceans into invisible vapor, condenses into clouds, falls as rain (precipitation), and soaks into soil (infiltration). The atmosphere is the air above us—21% oxygen, 78% nitrogen, and tiny bits of other gases. Weather changes day-to-day, but climate is the long-term weather pattern. Understanding Earth helps us predict earthquakes, predict weather, and protect our planet for the future!</p>
+                        </div>
+                        <div class="link-section">
+                            <h4>📚 Learn More About Earth Sciences</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Khan Academy</strong>
+                                    <a href="https://www.khanacademy.org/science/earth-and-space-science" target="_blank">Geology & Earth</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Space Sciences -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>🚀 Space Sciences: Solar System & Universe</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="summary-box">
+                            <h4>🕷️ Easy-to-Understand Summary for Tia</h4>
+                            <p><strong>Our solar system is like a family with the Sun as the parent!</strong> The Sun is a giant ball of burning gas at the center of our solar system. Its powerful gravity holds 8 planets, their moons, asteroids, and comets in orbit around it. The Sun generates heat and light through nuclear fusion—that's where two atoms smash together and release enormous energy. That's why it's so hot!</p>
+
+                            <p><strong>There are two types of planets:</strong> The four inner planets (Mercury, Venus, Earth, Mars) are rocky terrestrial planets like Earth. The four outer planets (Jupiter, Saturn, Uranus, Neptune) are massive gas giants bigger than Earth! Our Moon orbits Earth and causes tides in the ocean. If we didn't have the Moon's gravity, our oceans would be chaotic, and life would be very different.</p>
+
+                            <p><strong>Beyond our solar system is an enormous universe!</strong> Our Sun is just one star among billions of stars in our galaxy, the Milky Way. Beyond our galaxy are billions of other galaxies! Stars are massive spheres of gas producing light and heat through nuclear fusion. When huge stars explode, they create supernovas and can collapse into black holes—areas with gravity so extreme that not even light can escape! The universe began about 13.8 billion years ago with the Big Bang and is still expanding today. You're made of stardust—literally! The atoms in your body were created in stars!</p>
+                        </div>
+                        <div class="link-section">
+                            <h4>📚 Learn More About Space</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Khan Academy</strong>
+                                    <a href="https://www.khanacademy.org/science/cosmology-and-astronomy" target="_blank">Astronomy & Space</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SOCIAL STUDIES SECTION ==================== -->
+        <div id="social" class="tab-content">
+            <a href="#top" class="back-to-top">↑ Back to Top</a>
+
+            <!-- Ancient Civilizations -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>🏛️ Ancient Civilizations & Empires</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="summary-box">
+                            <h4>🕷️ Easy-to-Understand Summary for Tia</h4>
+                            <p><strong>Imagine being the first human to build a city—that's what ancient people did!</strong> Mesopotamia means "land between rivers," and it's where the world's first civilization started around 5,000 years ago. Two rivers (Tigris and Euphrates) provided water and fertile soil for farming. The Sumerians invented writing called cuneiform—little wedge marks on clay tablets—so people could communicate and keep records. That's how writing was born! They built cities, created governments, and even had laws thousands of years before your grandparents' grandparents were born.</p>
+
+                            <p><strong>Ancient Egypt was like a superhero empire that lasted forever!</strong> For over 3,000 years, pharaohs ruled Egypt with absolute power. They were treated like gods! Pharaohs built the pyramids as massive tombs to last forever—and they worked! The Great Pyramid of Giza still stands today. Egyptians invented hieroglyphics (fancy picture-writing), built incredible temples, and made medical discoveries that still impress scientists today. They developed early mathematics, art, and a complex government system.</p>
+
+                            <p><strong>Ancient China invented things that changed the world!</strong> The Great Wall was built as defense against invaders—it's so massive you can see it from space! Chinese people invented paper (so you can write!), gunpowder (for fireworks and cannons), and the compass (for navigation). These three inventions changed human history forever! Ancient Greece gave us democracy, philosophy, the Olympic Games, and amazing buildings like the Parthenon. Rome built the biggest ancient empire with incredible roads, bridges (aqueducts), law codes, and a government system that influenced America's democracy. These civilizations created the foundations of everything modern society is built on today!</p>
+                        </div>
+                        <div class="link-section">
+                            <h4>📚 Learn More About Ancient Civilizations</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Khan Academy</strong>
+                                    <a href="https://www.khanacademy.org/humanities/world-history/world-history-beginnings" target="_blank">Ancient History</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medieval & Early Modern Period -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>🏰 Medieval Period & Age of Exploration</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="summary-box">
+                            <h4>🕷️ Easy-to-Understand Summary for Tia</h4>
+                            <p><strong>The Medieval Period was like a real-life video game with kings, knights, and dragons!</strong> After Rome fell apart, Europe had no central government. Feudalism developed as a system where the King was at the top, lords controlled land, knights provided military protection, and peasants farmed the fields. It was like a pyramid of power. The Catholic Church was super powerful during this time—it had more power than some kings! The Church controlled education, art, and what people believed.</p>
+
+                            <p><strong>Crusades were epic conflicts between Christians and Muslims!</strong> For almost 200 years (1095-1291), crusades were fought over control of holy sites in Jerusalem. These wars were brutal and killed hundreds of thousands of people. But they weren't all bad—they exposed Europe to Middle Eastern knowledge about mathematics, astronomy, and medicine! The Renaissance (1300s-1600s) was an amazing "rebirth" of art and learning. Genius artists like Michelangelo and Leonardo da Vinci created masterpieces like the ceiling of the Sistine Chapel and the Mona Lisa that still blow people's minds today!</p>
+
+                            <p><strong>The Age of Exploration changed the entire world!</strong> European explorers sailed across oceans looking for wealth and new lands. Columbus sailed to the Americas in 1492. Vasco da Gama reached India. Magellan's crew sailed all the way around the world! These voyages created global trade networks that connected continents. But exploration had a dark side—Europeans colonized land, taking over indigenous peoples' homes and introducing diseases that killed millions. Understanding history means learning the good AND the bad, so we can make better choices today!</p>
+                        </div>
+                        <div class="link-section">
+                            <h4>📚 Learn More About Medieval History</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Khan Academy</strong>
+                                    <a href="https://www.khanacademy.org/humanities/world-history/world-history-medieval" target="_blank">Medieval World</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modern Era & World Wars -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>⚔️ Modern Era: Revolutions, Industry & Wars</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="summary-box">
+                            <h4>🕷️ Easy-to-Understand Summary for Tia</h4>
+                            <p><strong>The American Revolution was when colonists declared: "We're free!"</strong> In 1776, American colonists were tired of being ruled by a distant British King and paying taxes without having a say. They declared independence and fought a war (1775-1783) to win their freedom. They created a new government based on democracy, where regular people could vote and have a voice! This inspired people all over the world to demand freedom. The French Revolution (1789) followed, with French people demanding "Liberty, Equality, Fraternity" and overthrowing their king.</p>
+
+                            <p><strong>Factories and machines changed everything forever during the Industrial Revolution!</strong> Before 1760, people made things by hand at home. Then steam engines were invented, and huge factories were built. Machines could make things way faster than people! Cities grew massive as people moved from farms to factory towns. This was amazing progress BUT factory conditions were horrible—kids as young as 5 worked 12-hour days in dangerous conditions! The Industrial Revolution created the modern world we live in, but it also showed us the dangers of too much power without rules.</p>
+
+                            <p><strong>The World Wars showed humanity at its worst and best!</strong> World War I (1914-1918) killed 17 million people and changed Europe's map. World War II (1939-1945) was even deadlier—70+ million people died, and the Holocaust killed 6 million Jews. After WWII, the Cold War (1947-1991) had the USA and Soviet Union as enemies, but without direct military fighting. The Civil Rights Movement (1950s-60s) fought against racial discrimination—heroes like Martin Luther King Jr. died fighting for equality. Today we can learn from history that war causes unimaginable suffering, so peace and cooperation are precious and worth fighting for!</p>
+                        </div>
+                        <div class="link-section">
+                            <h4>📚 Learn More About Modern History</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Khan Academy</strong>
+                                    <a href="https://www.khanacademy.org/humanities/world-history/world-history-modern" target="_blank">Modern History</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Geography & Cultures -->
+            <div class="collapsible-section">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <h3>🌏 Geography, Culture & Global Systems</h3>
+                    <span class="collapsible-toggle">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="content-wrapper">
+                        <div class="summary-box">
+                            <h4>🕷️ Easy-to-Understand Summary for Tia</h4>
+                            <p><strong>Earth has 7 continents and 5 oceans—each with unique cultures and ecosystems!</strong> The continents are Asia (the biggest), Africa, Europe, North America, South America, Australia, and Antarctica. The 5 oceans (Pacific, Atlantic, Indian, Arctic, Southern) cover 71% of Earth and provide food, transportation routes, and regulate our climate. The equator divides Earth into Northern and Southern hemispheres, and it's hot near the equator because the sun's rays are most direct there. Climate zones—tropical (hot), temperate (mild), and polar (freezing)—determine what plants and animals can live in each place.</p>
+
+                            <p><strong>Religions and trade routes shaped human history!</strong> Five major religions—Christianity, Islam, Hinduism, Buddhism, and Judaism—have over 7 billion followers and shaped laws, art, values, and governments worldwide. The Silk Road connected Asia and Europe, spreading goods, ideas, technologies, and unfortunately diseases too! Trade allowed civilizations to learn from each other but also created conflicts when people competed for resources.</p>
+
+                            <p><strong>Today we live in a connected "global village"!</strong> Globalization means countries are more connected than ever through technology, trade, and communication. You can video chat with someone on the opposite side of the world instantly! But globalization spreads problems too—like diseases, pollution, and inequality. Some countries are developed (wealthy, advanced infrastructure) while others are still developing (building their infrastructure). People migrate (move) seeking better opportunities or escaping conflict. Sustainable development means meeting today's needs without destroying the future. When you understand geography and cultures, you understand how all humans are interconnected, and your choices affect people across the globe!</p>
+                        </div>
+                        <div class="link-section">
+                            <h4>📚 Learn More About Geography & Culture</h4>
+                            <div class="link-list">
+                                <div class="link-item">
+                                    <strong>Khan Academy</strong>
+                                    <a href="https://www.khanacademy.org/humanities/geography-and-cultures" target="_blank">Geography</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>💕 To my lovely daughter Tia Singh 💕</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">With Great Knowledge Comes Great Responsibility! 🕷️</p>
+    </footer>
+
+    <script>
+        function toggleCollapsible(header) {
+            const content = header.nextElementSibling;
+            const toggle = header.querySelector('.collapsible-toggle');
+            
+            const allSections = document.querySelectorAll('.collapsible-section');
+            allSections.forEach(section => {
+                if (section !== header.closest('.collapsible-section')) {
+                    const otherContent = section.querySelector('.collapsible-content');
+                    const otherToggle = section.querySelector('.collapsible-toggle');
+                    if (otherContent && otherToggle) {
+                        otherContent.classList.remove('open');
+                        otherToggle.classList.remove('open');
+                    }
+                }
+            });
+            
+            content.classList.toggle('open');
+            toggle.classList.toggle('open');
+        }
+
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            const allCollapsible = document.querySelectorAll('.collapsible-content');
+            allCollapsible.forEach(content => content.classList.remove('open'));
+            const allToggles = document.querySelectorAll('.collapsible-toggle');
+            allToggles.forEach(toggle => toggle.classList.remove('open'));
+        }
+    </script>
+</body>
+</html>
